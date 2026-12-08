@@ -562,16 +562,6 @@
               <div class="char-count"><span id="charCount">0</span> / 500</div>
             </div>
 
-            <div class="form-group">
-              <label class="form-label" for="authorInput">3. Prénom ou rôle</label>
-              <input
-                type="text"
-                id="authorInput"
-                maxlength="50"
-                placeholder="Ex. Camille, étudiante, enseignant..."
-              />
-            </div>
-
             <button type="submit" class="btn-primary" id="submitBtn">
               Envoyer au tableau
             </button>
@@ -922,14 +912,13 @@
     document.getElementById("ideaForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const text = ideaText.value.trim();
-      const author = document.getElementById("authorInput").value.trim();
       if (!text) return;
 
       const submitBtn = document.getElementById("submitBtn");
       submitBtn.disabled = true;
       submitBtn.textContent = "Envoi en cours...";
 
-      const payload = { axe: selectedAxe, text, author };
+      const payload = { axe: selectedAxe, text, author: "" };
 
       try {
         const res = await fetch("/api/responses", {
@@ -1002,7 +991,7 @@
             <p class="response-text">${escapeHtml(item.text)}</p>
           </div>
           <div class="response-footer">
-            <span>${item.author ? escapeHtml(item.author) : "Participant"}</span>
+            <span>Contribution anonyme</span>
             <button type="button" class="like-btn" data-like="${item.id}">
               👍 +1 (${item.likes || 0})
             </button>
@@ -1017,7 +1006,7 @@
           if (!item) return;
           document.getElementById("focusAxe").textContent = item.axe;
           document.getElementById("focusText").textContent = item.text;
-          document.getElementById("focusAuthor").textContent = item.author ? `Proposé par ${item.author}` : "Participant";
+          document.getElementById("focusAuthor").textContent = "Contribution anonyme";
           document.getElementById("focusModal").classList.add("open");
         });
       });
